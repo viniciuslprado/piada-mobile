@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "978397131493",
+    "project_id": "projeto-mobile-c3aa5",
+    "storage_bucket": "projeto-mobile-c3aa5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:978397131493:android:31e511deaa7d51803fda0c",
+        "android_client_info": {
+          "package_name": "com.facef.mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCDdHZwQcDKQ77UjDBr0CBaqglmhpGJHYc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
