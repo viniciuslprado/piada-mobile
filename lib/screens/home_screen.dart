@@ -266,17 +266,6 @@ class _HomeScreenState extends State<HomeScreen> {
             runSpacing: 12,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Container(
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFE7D1),
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: const Icon(
-                  Icons.auto_awesome_rounded,
-                  color: Color(0xFFFF8C42),
-                ),
-              ),
               Chip(label: Text(currentJoke!.category)),
             ],
           ),

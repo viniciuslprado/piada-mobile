@@ -1,32 +1,36 @@
 # LaughBox
 
-Aplicativo mobile desenvolvido em Flutter para buscar piadas aleatorias, traduzir o conteudo para pt-BR e permitir que o usuario salve suas favoritas no Firebase.
+LaughBox e um aplicativo mobile desenvolvido em Flutter para buscar piadas aleatorias, traduzir o conteudo para portugues do Brasil e permitir que o usuario salve suas piadas favoritas usando Firebase.
+
+O projeto foi desenvolvido para a disciplina de Desenvolvimento de Software Mobile I.
 
 ## Sobre o projeto
 
-O LaughBox consome uma API publica de piadas, exibe uma nova piada na tela inicial e oferece uma area de favoritos integrada ao Cloud Firestore. A proposta do app e entregar uma experiencia simples, leve e divertida, com foco em consumo rapido de conteudo.
+O aplicativo consome uma API publica de piadas, traduz o texto recebido e exibe o resultado em uma interface simples e responsiva. O usuario pode gerar novas piadas, salvar as que mais gostar e consultar a lista de favoritas posteriormente.
+
+As piadas favoritas sao armazenadas no Cloud Firestore, permitindo que os dados fiquem salvos mesmo depois de fechar o aplicativo.
 
 ## Funcionalidades
 
-- Busca de piadas aleatorias em tempo real
-- Traducao automatica das piadas para portugues do Brasil
-- Exibicao da categoria da piada
-- Salvamento de piadas favoritas no Firebase
-- Listagem de favoritas em tempo real
-- Remocao de piadas salvas
-- Tratamento visual para estados de carregamento, erro e lista vazia
+- Buscar piadas aleatorias em tempo real
+- Traduzir automaticamente as piadas para pt-BR
+- Exibir a categoria da piada
+- Salvar piadas favoritas no Firebase
+- Listar favoritas em tempo real
+- Remover piadas da lista de favoritas
+- Exibir estados de carregamento, erro e lista vazia
 
 ## Tecnologias utilizadas
 
 - Flutter
 - Dart
-- HTTP
 - Firebase Core
 - Cloud Firestore
+- HTTP
 - JokeAPI
 - MyMemory Translation API
 
-## Estrutura principal
+## Estrutura do projeto
 
 ```text
 lib/
@@ -43,61 +47,90 @@ lib/
     `-- favorites_service.dart
 ```
 
-## Como executar
+## Como executar no FlutLab
 
-### 1. Instale as dependencias
+1. Importe ou abra o projeto no FlutLab.
+2. Aguarde o FlutLab carregar as dependencias do Flutter.
+3. Confira se o arquivo `android/app/google-services.json` esta presente no projeto.
+4. Execute o app pelo simulador ou gere o APK pelo proprio FlutLab.
+5. Baixe o APK e instale no celular Android.
 
-```bash
-flutter pub get
+Caso o aplicativo antigo ja esteja instalado no celular, desinstale a versao anterior antes de instalar o novo APK.
+
+## Configuracao do Firebase
+
+O projeto utiliza Firebase para salvar as piadas favoritas.
+
+No Android, o arquivo necessario e:
+
+```text
+android/app/google-services.json
 ```
 
-### 2. Configure o Firebase
+O pacote Android configurado no projeto e:
 
-Este projeto usa Firebase para armazenar as piadas favoritas.
-
-- Android: adicione o arquivo `android/app/google-services.json`
-- iOS: adicione o arquivo `ios/Runner/GoogleService-Info.plist`
-- Web: confira se `lib/firebase_options.dart` foi gerado corretamente
-
-Se ainda nao tiver configurado o projeto Firebase, voce pode usar o FlutterFire CLI:
-
-```bash
-dart pub global activate flutterfire_cli
-flutterfire configure
+```text
+com.facef.mobile
 ```
 
-### 3. Execute o app
+Esse pacote deve ser o mesmo cadastrado no Firebase Console para que o app funcione corretamente.
 
-```bash
-flutter run
+## Permissao de internet
+
+Como o aplicativo acessa APIs externas e o Firebase, o Android precisa da permissao de internet no arquivo `AndroidManifest.xml`:
+
+```xml
+<uses-permission android:name="android.permission.INTERNET" />
 ```
 
-## Comandos uteis
+Essa permissao ja esta configurada no projeto.
 
-```bash
-flutter analyze
-flutter test
+## APIs utilizadas
+
+### JokeAPI
+
+Utilizada para buscar piadas aleatorias.
+
+Endpoint usado no projeto:
+
+```text
+https://v2.jokeapi.dev/joke/Any?type=single&safe-mode&lang=en
 ```
 
-Observacao: atualmente a pasta `test/` nao possui testes implementados, entao o ideal e adicionar casos de teste conforme a evolucao do projeto.
+### MyMemory Translation API
+
+Utilizada para traduzir as piadas do ingles para portugues do Brasil.
 
 ## Como o app funciona
 
-1. O app busca uma piada aleatoria na JokeAPI.
-2. O texto e a categoria sao traduzidos para pt-BR.
-3. A piada aparece na tela inicial com opcao de atualizar.
-4. O usuario pode salvar a piada como favorita.
-5. As favoritas ficam armazenadas no Cloud Firestore e podem ser removidas depois.
+1. O app inicia e configura o Firebase.
+2. A tela inicial busca uma piada aleatoria na JokeAPI.
+3. O texto e a categoria da piada sao enviados para traducao.
+4. A piada traduzida e exibida ao usuario.
+5. O usuario pode salvar a piada como favorita.
+6. As favoritas ficam armazenadas no Cloud Firestore.
+7. Na tela de favoritas, o usuario pode visualizar e remover piadas salvas.
 
-## Possiveis melhorias
+## Dependencias principais
 
-- Adicionar autenticacao de usuarios
-- Separar favoritas por usuario logado
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.1
+  firebase_core: ^3.15.2
+  cloud_firestore: ^5.6.12
+```
+
+## Possiveis melhorias futuras
+
+- Adicionar login de usuarios
+- Separar favoritas por usuario
 - Criar filtros por categoria
-- Adicionar compartilhamento de piadas
-- Implementar testes unitarios e de widget
-- Melhorar cache e comportamento offline
+- Adicionar botao de compartilhamento
+- Implementar modo offline
+- Adicionar testes unitarios e testes de widget
 
 ## Autor
 
-Projeto desenvolvido para a disciplina de Desenvolvimento de Software Mobile I.
+Projeto desenvolvido para fins academicos na disciplina de Desenvolvimento de Software Mobile I.
