@@ -20,6 +20,26 @@ As piadas favoritas sao armazenadas no Cloud Firestore, permitindo que os dados 
 - Remover piadas da lista de favoritas
 - Exibir estados de carregamento, erro e lista vazia
 
+## Download do aplicativo
+
+O APK do aplicativo esta disponivel para download neste repositorio:
+
+[Baixar APK do LaughBox](piada-mobile%20(1).apk)
+
+## Capturas de tela
+
+### Tela principal
+
+![Tela principal do LaughBox](prints/principal.jpeg)
+
+### Tela principal carregando
+
+![Tela principal carregando uma piada](prints/principal-carrregando.jpeg)
+
+### Tela de favoritos
+
+![Tela de favoritos do LaughBox](prints/favoritos.jpeg)
+
 ## Tecnologias utilizadas
 
 - Flutter
@@ -30,7 +50,11 @@ As piadas favoritas sao armazenadas no Cloud Firestore, permitindo que os dados 
 - JokeAPI
 - MyMemory Translation API
 
-## Estrutura do projeto
+## Arquitetura da aplicacao
+
+![Arquitetura da aplicacao LaughBox](prints/arquitetura-LaughBox.jpg)
+
+## Estrutura basica do projeto
 
 ```text
 lib/
@@ -57,33 +81,6 @@ lib/
 
 Caso o aplicativo antigo ja esteja instalado no celular, desinstale a versao anterior antes de instalar o novo APK.
 
-## Configuracao do Firebase
-
-O projeto utiliza Firebase para salvar as piadas favoritas.
-
-No Android, o arquivo necessario e:
-
-```text
-android/app/google-services.json
-```
-
-O pacote Android configurado no projeto e:
-
-```text
-com.facef.mobile
-```
-
-Esse pacote deve ser o mesmo cadastrado no Firebase Console para que o app funcione corretamente.
-
-## Permissao de internet
-
-Como o aplicativo acessa APIs externas e o Firebase, o Android precisa da permissao de internet no arquivo `AndroidManifest.xml`:
-
-```xml
-<uses-permission android:name="android.permission.INTERNET" />
-```
-
-Essa permissao ja esta configurada no projeto.
 
 ## APIs utilizadas
 
@@ -121,16 +118,3 @@ dependencies:
   firebase_core: ^3.15.2
   cloud_firestore: ^5.6.12
 ```
-
-## Possiveis melhorias futuras
-
-- Adicionar login de usuarios
-- Separar favoritas por usuario
-- Criar filtros por categoria
-- Adicionar botao de compartilhamento
-- Implementar modo offline
-- Adicionar testes unitarios e testes de widget
-
-## Autor
-
-Projeto desenvolvido para fins academicos na disciplina de Desenvolvimento de Software Mobile I.
